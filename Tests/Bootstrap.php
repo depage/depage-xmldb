@@ -48,7 +48,30 @@ if (!preg_match('/dbname=([^;]+)/', depage_test_setting('DB_DSN'), $matches)) {
     exit(1);
 }
 
-$lockConnection = new \PDO(depage_test_setting('DB_DSN'), depage_test_setting('DB_USER'), depage_test_setting('DB_PASSWD'));
+$lockConnection = null;
+
+try {
+    $lockConnection = new \PDO(depage_test_setting('DB_DSN'), depage_test_setting('DB_USER'), depage_test_setting('DB_PASSWD'));
+} catch (\PDOException $e) {
+    // the suite needs a database for every test, so an unreachable one is a
+    // setup error rather than something to skip. Report the settings that
+    // were tried instead of a bare PDO stack trace.
+    fwrite(STDERR, "the test database is not reachable.\n"
+        . "DB_DSN=" . depage_test_setting('DB_DSN') . "\n"
+        . "DB_USER=" . depage_test_setting('DB_USER') . "\n"
+        . "PDO said: " . $e->getMessage() . "\n"
+        . "\n"
+        . "Every test in this package needs a database. Point the suite at one\n"
+        . "by setting the environment variables, or start one locally:\n"
+        . "\n"
+        . "    docker run --name depage-xmldb-test -e MYSQL_DATABASE=test_db \\\n"
+        . "        -e MYSQL_USER=test_db_user -e MYSQL_PASSWORD=test_db_password \\\n"
+        . "        -e MYSQL_ROOT_PASSWORD=root -p 3306:3306 -d mariadb:11\n"
+        . "\n"
+        . "See Docs/Developer.md for the details.\n");
+    exit(1);
+}
+
 $lockConnection->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 $GLOBALS['testLockConnection'] = $lockConnection;
 
