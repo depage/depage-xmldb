@@ -5,6 +5,29 @@ require_once(__DIR__ . '/../vendor/autoload.php');
 const DEPAGE_CACHE_PATH = 'cache';
 const DEPAGE_BASE = 'base';
 
+/**
+ * Returns the given test configuration entry.
+ *
+ * An environment variable of the same name wins over the <var> entry in
+ * Tests/PhpUnit.xml, so the suite can be pointed at a different database
+ * server without editing any file, e.g. in CI:
+ *
+ *     DB_DSN="mysql:host=127.0.0.1;dbname=test_db" \
+ *     DB_USER="test_db_user" \
+ *     DB_PASSWD="test_db_password" \
+ *     vendor/bin/phpunit --configuration Tests/PhpUnit.xml
+ */
+function depage_test_setting(string $name): string
+{
+    $value = getenv($name);
+
+    if ($value !== false) {
+        return $value;
+    }
+
+    return $GLOBALS[$name];
+}
+
 // prepareDatabase drops and rebuilds all tables; a second suite started
 // while this one runs would delete its tables mid-test. The lock has to
 // be held for the whole run — the handles stay in $GLOBALS (the
@@ -20,12 +43,12 @@ const DEPAGE_BASE = 'base';
 $GLOBALS['testLock'] = fopen(sys_get_temp_dir() . '/depage-xmldb-test.lock', 'c');
 flock($GLOBALS['testLock'], LOCK_EX);
 
-if (!preg_match('/dbname=([^;]+)/', $GLOBALS['DB_DSN'], $matches)) {
+if (!preg_match('/dbname=([^;]+)/', depage_test_setting('DB_DSN'), $matches)) {
     fwrite(STDERR, "Could not determine the database name from DB_DSN for the test lock.\n");
     exit(1);
 }
 
-$lockConnection = new \PDO($GLOBALS['DB_DSN'], $GLOBALS['DB_USER'], $GLOBALS['DB_PASSWD']);
+$lockConnection = new \PDO(depage_test_setting('DB_DSN'), depage_test_setting('DB_USER'), depage_test_setting('DB_PASSWD'));
 $lockConnection->setAttribute(\PDO::ATTR_ERRMODE, \PDO::ERRMODE_EXCEPTION);
 $GLOBALS['testLockConnection'] = $lockConnection;
 

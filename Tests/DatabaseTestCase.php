@@ -37,14 +37,14 @@ class DatabaseTestCase extends \PHPUnit_Extensions_Database_TestCase
     final public function getConnection()
     {
         $this->pdo = new \Depage\Db\Pdo(
-            $GLOBALS['DB_DSN'],
-            $GLOBALS['DB_USER'],
-            $GLOBALS['DB_PASSWD'],
+            depage_test_setting('DB_DSN'),
+            depage_test_setting('DB_USER'),
+            depage_test_setting('DB_PASSWD'),
             [
                 'prefix' => 'xmldb',
             ]
         );
-        $this->conn = $this->createDefaultDBConnection($this->pdo->getPdoObject(), $GLOBALS['DB_DBNAME']);
+        $this->conn = $this->createDefaultDBConnection($this->pdo->getPdoObject(), depage_test_setting('DB_DBNAME'));
 
         return $this->conn;
     }
@@ -70,9 +70,9 @@ class DatabaseTestCase extends \PHPUnit_Extensions_Database_TestCase
     public static function prepareDatabase()
     {
         $pdo = new \Depage\Db\Pdo(
-            $GLOBALS['DB_DSN'],
-            $GLOBALS['DB_USER'],
-            $GLOBALS['DB_PASSWD']
+            depage_test_setting('DB_DSN'),
+            depage_test_setting('DB_USER'),
+            depage_test_setting('DB_PASSWD')
         );
 
         $schema = new \Depage\Db\Schema($pdo);

@@ -6,6 +6,16 @@
     </report>
   </coverage>
   <php>
+    <!--
+      Database connection for the test suite. The values below are the
+      defaults; every one of them can be overridden by an environment
+      variable of the same name (DB_DSN, DB_USER, DB_PASSWD, DB_DBNAME)
+      without editing this file. Example:
+
+          DB_DSN="mysql:host=127.0.0.1;dbname=test_db"
+
+      See Docs/Developer.md for details.
+    -->
     <var name="DB_DSN" value="mysql:host=host.docker.internal;dbname=test_db"/>
     <var name="DB_USER" value="test_db_user"/>
     <var name="DB_PASSWD" value="test_db_password"/>

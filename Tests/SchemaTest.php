@@ -18,9 +18,9 @@ class SchemaTest extends \PHPUnit\Framework\TestCase
     final public function getConnection()
     {
         $this->pdo = new \Depage\Db\Pdo(
-            $GLOBALS['DB_DSN'],
-            $GLOBALS['DB_USER'],
-            $GLOBALS['DB_PASSWD'],
+            depage_test_setting('DB_DSN'),
+            depage_test_setting('DB_USER'),
+            depage_test_setting('DB_PASSWD'),
             [
                 'prefix' => 'xmldb',
             ]

@@ -54,9 +54,9 @@ class XmlDbTestCase extends \PHPUnit\Framework\TestCase
         // test is running when the garbage collector gets around to it (rows
         // vanish or leak, FK errors in the batch inserts)
         $this->pdo = new \Depage\Db\Pdo(
-            $GLOBALS['DB_DSN'],
-            $GLOBALS['DB_USER'],
-            $GLOBALS['DB_PASSWD'],
+            depage_test_setting('DB_DSN'),
+            depage_test_setting('DB_USER'),
+            depage_test_setting('DB_PASSWD'),
             [
                 'prefix' => 'xmldb',
             ]
@@ -79,9 +79,9 @@ class XmlDbTestCase extends \PHPUnit\Framework\TestCase
     public static function prepareDatabase()
     {
         $pdo = new \Depage\Db\Pdo(
-            $GLOBALS['DB_DSN'],
-            $GLOBALS['DB_USER'],
-            $GLOBALS['DB_PASSWD'],
+            depage_test_setting('DB_DSN'),
+            depage_test_setting('DB_USER'),
+            depage_test_setting('DB_PASSWD'),
             [
                 'prefix' => 'xmldb',
             ]

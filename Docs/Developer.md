@@ -52,6 +52,71 @@ in `Tests/PhpUnit.xml`:
 make test
 ```
 
+### Environment overrides
+
+Every `<var>` entry can be overridden by an environment variable of the same
+name. Environment variables win over the values in `Tests/PhpUnit.xml`, so the
+suite can be pointed at a different database server without editing any file:
+
+```sh
+DB_DSN="mysql:host=127.0.0.1;dbname=test_db" \
+DB_USER="test_db_user" \
+DB_PASSWD="test_db_password" \
+make test
+```
+
+The following environment variables are recognized:
+
+| Variable    | Purpose                                   |
+|-------------|-------------------------------------------|
+| `DB_DSN`    | PDO DSN, including host and database name |
+| `DB_USER`   | database user                             |
+| `DB_PASSWD` | database password                         |
+| `DB_DBNAME` | database name                             |
+
+The lookup is implemented in `depage_test_setting()` in
+`Tests/Bootstrap.php`, which every test case that needs a connection uses.
+
+### CI
+
+On CI pipelines the database usually runs in a service container and is
+reachable through `localhost` or `127.0.0.1`, so set `DB_DSN` accordingly,
+e.g. in a GitHub Actions workflow:
+
+```yaml
+services:
+  mariadb:
+    image: mariadb:11
+    env:
+      MYSQL_DATABASE: test_db
+      MYSQL_USER: test_db_user
+      MYSQL_PASSWORD: test_db_password
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - 3306:3306
+    options: >-
+      --health-cmd="mariadb-admin ping -h 127.0.0.1 -u root -proot"
+      --health-interval=5s
+      --health-timeout=5s
+      --health-retries=10
+
+steps:
+  - uses: actions/checkout@v4
+
+  - uses: shivammathur/setup-php@v2
+    with:
+      php-version: '8.5'
+      extensions: dom, xml, mbstring, pdo, pdo_mysql, xsl
+      coverage: none
+
+  - name: Run tests
+    run: vendor/bin/phpunit --no-coverage --configuration Tests/PhpUnit.xml Tests/
+    env:
+      DB_DSN: mysql:host=127.0.0.1;dbname=test_db
+      DB_USER: test_db_user
+      DB_PASSWD: test_db_password
+```
+
 The tests drop and recreate their tables, so they must not be run against a
 database with data in it. `Tests/Bootstrap.php` uses a lock in the database,
 so that two test runs do not delete each other's tables.

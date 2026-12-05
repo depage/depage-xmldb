@@ -180,7 +180,7 @@ class TransactionRollbackTest extends XmlDbTestCase
      */
     public function testRealPdoTransactionBeginCommitRollback()
     {
-        $pdo = new \Depage\Db\Pdo($GLOBALS['DB_DSN'], $GLOBALS['DB_USER'], $GLOBALS['DB_PASSWD']);
+        $pdo = new \Depage\Db\Pdo(depage_test_setting('DB_DSN'), depage_test_setting('DB_USER'), depage_test_setting('DB_PASSWD'));
         $cache = \Depage\Cache\Cache::factory('rollbackTest', ['disposition' => 'uncached']);
         $xmlDb = new \Depage\XmlDb\XmlDb($this->pdo->prefix . '_proj_test', $pdo, $cache);
 
