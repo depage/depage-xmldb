@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @file    XmlDbException.php
+ * @file    Exceptions/XmlDbException.php
  * @brief   General XmlDb module exception
  **/
 
