@@ -19,7 +19,7 @@ vendor/bin/phpunit:
 vendor/bin/phpcs vendor/bin/php-cs-fixer: vendor/bin/phpunit
 
 clean:
-	rm -rf Tests/Report Tests/.phpunit*  vendor/
+	rm -rf Tests/Report Tests/.phpunit* vendor/
 	$(RM) Docs/depage-docu/ Docs/html/ vendor/
 
 doc:
