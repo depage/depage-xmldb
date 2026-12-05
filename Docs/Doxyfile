@@ -21,12 +21,6 @@ PROJECT_BRIEF          = "XML documents in a relational database"
 
 OUTPUT_DIRECTORY       = .
 
-# The EXAMPLE_PATH tag can be used to specify one or more files or directories
-# that contain example code fragments that are included (see the \include
-# command).
-
-EXAMPLE_PATH           = Docs/examples/
-
 # The SITEMAP_URL tag is used to specify the full URL of the place where the
 # generated documentation will be placed on the server by the user during the
 # deployment of the documentation. The generated sitemap is called sitemap.xml

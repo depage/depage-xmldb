@@ -1,7 +1,7 @@
 <?php
 
 /**
- * @file    modules/XmlDb/XmlDbHistory.php
+ * @file    XmlDbHistory.php
  *
  * cms xmlDb module
  *
